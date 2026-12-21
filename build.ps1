@@ -145,6 +145,14 @@ function cleanup-postbuild {
   remove TestResults
 }
 
+function copy-config {
+    echo ""
+    ##                          application-settings.json
+    Copy-Item                   $PROJECT_DIRECTORY_PS4_KEYBOARD_AND_MOUSE_ADAPTER\application-settings.json  $PROJECT_DIRECTORY_PS4_KEYBOARD_AND_MOUSE_ADAPTER\bin\$MS_BUILD_CONFIG\application-settings.json
+
+    Copy-Item                   profiles\default-profile.json                                                $PROJECT_DIRECTORY_PS4_KEYBOARD_AND_MOUSE_ADAPTER\bin\$MS_BUILD_CONFIG\profile-previous.json
+    Copy-Item  -recurse -Force  profiles                                                                     $PROJECT_DIRECTORY_PS4_KEYBOARD_AND_MOUSE_ADAPTER\bin\$MS_BUILD_CONFIG\profiles
+}
 
 function dependencies-nuget {
   ## this was a nuget command when using packages.config
@@ -189,14 +197,11 @@ function main_exec {
     }
     echo ""
 
-    if ( $execGenerateArtefact  -eq "TRUE" ) {
+    if ( $execGenerateArtefact -eq "TRUE" ) {
 
         echo "artefact generation STARTED"
 
-        echo ""
-        Copy-Item                   profiles\default-profile.json                                                $PROJECT_DIRECTORY_PS4_KEYBOARD_AND_MOUSE_ADAPTER\bin\$MS_BUILD_CONFIG\profile-previous.json
-        Copy-Item  -recurse -Force  profiles                                                                     $PROJECT_DIRECTORY_PS4_KEYBOARD_AND_MOUSE_ADAPTER\bin\$MS_BUILD_CONFIG\profiles
-        Copy-Item                   $PROJECT_DIRECTORY_PS4_KEYBOARD_AND_MOUSE_ADAPTER\application-settings.json  $PROJECT_DIRECTORY_PS4_KEYBOARD_AND_MOUSE_ADAPTER\bin\$MS_BUILD_CONFIG\application-settings.json
+        copy-config
 
         sign-executables
 
@@ -376,7 +381,8 @@ function test-vstest {
   vstest.console.exe $UNIT_TEST_DLL --ListTests
   echo ""
 
-  vstest.console.exe $UNIT_TEST_DLL
+  ## without logger, Console.Writeline might be ignored
+  vstest.console.exe $UNIT_TEST_DLL "/Logger:Console;Verbosity=detailed"
 
   if ( $LASTEXITCODE -ne 0) {
     echo "vstest failed"
@@ -440,3 +446,4 @@ function validate-xaml-xmllint {
 
 
 main_exec
+echo "build.ps1 success!"

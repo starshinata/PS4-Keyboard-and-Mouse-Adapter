@@ -32,6 +32,7 @@ namespace Pizza.KeyboardAndMouseAdapter.Backend.Config
 
             ApplicationSettings NewSettings = JsonConvert.DeserializeObject<ApplicationSettings>(json);
 
+            ThisInstance.AllowApplicationUpdates = NewSettings.AllowApplicationUpdates; 
             ThisInstance.ColourSchemeIsLight = NewSettings.ColourSchemeIsLight; 
             ThisInstance.EmulateController = NewSettings.EmulateController;
             ThisInstance.EmulationMode = NewSettings.EmulationMode;
@@ -100,6 +101,8 @@ namespace Pizza.KeyboardAndMouseAdapter.Backend.Config
         //
         // REMINDER if you add a new property, be sure to add it to ImportValues method
         //
+
+        public bool AllowApplicationUpdates { get; set; } = true;
 
         public bool ColourSchemeIsLight { get; set; } = false;
 

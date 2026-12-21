@@ -1,5 +1,6 @@
 ﻿using NuGet;
 using Pizza.Common;
+using Pizza.KeyboardAndMouseAdapter.Backend.Config;
 using Serilog;
 using Squirrel;
 using System;
@@ -11,6 +12,7 @@ namespace Pizza.KeyboardAndMouseAdapter.Backend
 {
     class AppUpdater
     {
+        private ApplicationSettings ApplicationSettings { get; set; } = ApplicationSettings.GetInstance();
 
         private bool IsNewerVersionAvailable(List<ReleaseEntry> releaseEntries)
         {
@@ -73,40 +75,47 @@ namespace Pizza.KeyboardAndMouseAdapter.Backend
         // So we are using Log.Information so we dont lose information
         public async Task UpdateIfAvailable()
         {
-            Log.Information("AppUpdater.UpdateIfAvailable() start");
-            try
+            if (ApplicationSettings.AllowApplicationUpdates)
             {
-
-                Log.Information("AppUpdater.UpdateIfAvailable() trying GitHubUpdateManager");
-                using (UpdateManager mgr = await UpdateManager.GitHubUpdateManager("https://github.com/starshinata/PS4-Keyboard-and-Mouse-Adapter"))
+                Log.Information("AppUpdater.UpdateIfAvailable() start");
+                try
                 {
-                    Log.Information("AppUpdater.UpdateIfAvailable() update check");
-                    UpdateInfo updateResult = await mgr.CheckForUpdate();
-                    Log.Information("AppUpdater.UpdateIfAvailable() update check returned");
 
-                    PrintCurrentlyInstalledNugetVersion(mgr);
-
-                    bool newerVersion = IsNewerVersionAvailable(updateResult.ReleasesToApply);
-
-                    if (newerVersion)
+                    Log.Information("AppUpdater.UpdateIfAvailable() trying GitHubUpdateManager");
+                    using (UpdateManager mgr = await UpdateManager.GitHubUpdateManager("https://github.com/starshinata/PS4-Keyboard-and-Mouse-Adapter"))
                     {
-                        Log.Information("AppUpdater.UpdateIfAvailable() trying UpdateApp");
-                        await mgr.UpdateApp();
-                        RemoveNewShortcuts();
-                        Log.Information("AppUpdater.UpdateIfAvailable() UpdateApp complete");
-                    }
-                    else
-                    {
-                        Log.Information("AppUpdater.UpdateIfAvailable() updates skipped");
+                        Log.Information("AppUpdater.UpdateIfAvailable() update check");
+                        UpdateInfo updateResult = await mgr.CheckForUpdate();
+                        Log.Information("AppUpdater.UpdateIfAvailable() update check returned");
+
+                        PrintCurrentlyInstalledNugetVersion(mgr);
+
+                        bool newerVersion = IsNewerVersionAvailable(updateResult.ReleasesToApply);
+
+                        if (newerVersion)
+                        {
+                            Log.Information("AppUpdater.UpdateIfAvailable() trying UpdateApp");
+                            await mgr.UpdateApp();
+                            RemoveNewShortcuts();
+                            Log.Information("AppUpdater.UpdateIfAvailable() UpdateApp complete");
+                        }
+                        else
+                        {
+                            Log.Information("AppUpdater.UpdateIfAvailable() updates skipped");
+                        }
                     }
                 }
-            }
-            catch (Exception ex)
-            {
-                ExceptionLogger.LogException("AppUpdater.UpdateIfAvailable() Github Update failed", ex);
-            }
-            Log.Information("AppUpdater.UpdateIfAvailable() update check completed");
-        }
+                catch (Exception ex)
+                {
+                    ExceptionLogger.LogException("AppUpdater.UpdateIfAvailable() Github Update failed", ex);
+                }
+                Log.Information("AppUpdater.UpdateIfAvailable() update check completed");
 
+            }
+            else
+            {
+                Log.Information("AppUpdater.UpdateIfAvailable() SKIPPED");
+            }
+        }
     }
 }
