@@ -1,7 +1,8 @@
 {
+	"AllowApplicationUpdates": true,
 	"ColourSchemeIsLight": false,
 	"EmulateController": false,
 	"EmulationMode": 0,
 	"GamepadUpdaterNoSleep": false,
-	"RemotePlayPath": null,
+	"RemotePlayPath": null
 }

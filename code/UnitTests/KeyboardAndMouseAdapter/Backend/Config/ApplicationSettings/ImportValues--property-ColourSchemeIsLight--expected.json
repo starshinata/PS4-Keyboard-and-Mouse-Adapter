@@ -1,4 +1,5 @@
 {
+	"AllowApplicationUpdates": true,
 	"ColourSchemeIsLight": true,
 	"EmulateController": false,
 	"EmulationMode": 0,
