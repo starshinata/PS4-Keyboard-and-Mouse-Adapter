@@ -1,10 +1,6 @@
-﻿using FluentAssertions;
-using JsonDiffPatchDotNet;
+﻿using JsonDiffPatchDotNet;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Newtonsoft.Json.Linq;
-using System;
-using System.Collections.Generic;
-using System.Linq;
 
 namespace Pizza.TestTools
 {

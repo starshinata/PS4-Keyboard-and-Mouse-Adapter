@@ -18,7 +18,7 @@ namespace UnitTests.KeyboardAndMouseAdapter.Config.ApplicationSettingsTest
             string expected = ReadExpectedFile(expectedFile);
 
             Console.WriteLine("actual");
-            Console.WriteLine( actual);
+            Console.WriteLine(actual);
             Console.WriteLine("expected");
             Console.WriteLine(expected);
 
@@ -52,30 +52,29 @@ namespace UnitTests.KeyboardAndMouseAdapter.Config.ApplicationSettingsTest
             AssertForImportValues(inputFile, expectedFile);
         }
 
-//TODO
-//        [TestMethod]
-//        public void ShouldImport_Default_whenEmpty()
-//        {
-//            string inputFile = PROFILE_DIRECTORY + "ImportValues--Default_whenEmpty--input.json";
-//            string expectedFile = PROFILE_DIRECTORY + "ImportValues--Default_whenEmpty--expected.json";
-//AssertForImportValues(inputFile, expectedFile);
-//        }
-//
-//        [TestMethod]
-//        public void ShouldImport_Property_ColourSchemeIsLight()
-//        {
-//            string inputFile = PROFILE_DIRECTORY + "ImportValues--property-ColourSchemeIsLight--input.json";
-//            string expectedFile = PROFILE_DIRECTORY + "ImportValues--property-ColourSchemeIsLight--expected.json";
-//AssertForImportValues(inputFile, expectedFile);
-//        }
-//
-//        [TestMethod]
-//        public void ShouldImport_Property_GamepadUpdaterNoSleep()
-//        {
-//            string inputFile = PROFILE_DIRECTORY + "ImportValues--property-GamepadUpdaterNoSleep--input.json";
-//            string expectedFile = PROFILE_DIRECTORY + "ImportValues--property-GamepadUpdaterNoSleep--expected.json";
-//AssertForImportValues(inputFile, expectedFile);
-//        }
+        [TestMethod]
+        public void ShouldImport_Default_whenEmpty()
+        {
+            string inputFile = PROFILE_DIRECTORY + "ImportValues--Default_whenEmpty--input.json";
+            string expectedFile = PROFILE_DIRECTORY + "ImportValues--Default_whenEmpty--expected.json";
+            AssertForImportValues(inputFile, expectedFile);
+        }
+
+        [TestMethod]
+        public void ShouldImport_Property_ColourSchemeIsLight()
+        {
+            string inputFile = PROFILE_DIRECTORY + "ImportValues--property-ColourSchemeIsLight--input.json";
+            string expectedFile = PROFILE_DIRECTORY + "ImportValues--property-ColourSchemeIsLight--expected.json";
+            AssertForImportValues(inputFile, expectedFile);
+        }
+
+        [TestMethod]
+        public void ShouldImport_Property_GamepadUpdaterNoSleep()
+        {
+            string inputFile = PROFILE_DIRECTORY + "ImportValues--property-GamepadUpdaterNoSleep--input.json";
+            string expectedFile = PROFILE_DIRECTORY + "ImportValues--property-GamepadUpdaterNoSleep--expected.json";
+            AssertForImportValues(inputFile, expectedFile);
+        }
 
     }
 }
